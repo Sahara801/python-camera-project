@@ -1,43 +1,31 @@
 # Python Camera Project — Hand Finger Counter & Addition
 
-My first Python project! A real-time webcam computer vision app built with **OpenCV** and **MediaPipe** that detects up to two hands, counts the raised fingers on each hand, and adds them together live on screen.
+My first Python project! A real-time webcam app built with **OpenCV** and **MediaPipe** that detects two hands, counts the raised fingers on each hand, and adds them together on screen.
 
-## Live Demo
+## Demo
 
-Try the browser-based webcam demo directly on GitHub Pages:
-
-👉 **[Live Webcam Demo](https://sahara801.github.io/python-camera-project/)**
-
-> **Note:** Allow camera access when prompted in your browser. All video processing runs locally on your device.
+- **Demo Video / Screenshot:** *(Add your demo video or screenshot link here)*
 
 ## Features
 
-- **Real-time hand tracking** using MediaPipe `HandLandmarker` (`hand_landmarker.task`)
-- **Two-hand finger counting** (supports 0–5 fingers per hand, including thumb detection)
-- **Live addition display** — shows `a + b = sum` when two hands are visible, or `Show 2 hands` otherwise
-- **Mirrored webcam view** with bounding boxes and per-hand finger counts
-- **Browser demo** (`index.html`) powered by MediaPipe Tasks Vision JS so anyone can test it without installing Python
+- Detects up to **2 hands** in real time using your webcam
+- Counts raised fingers on each hand (0–5)
+- Draws a green box and finger count above each hand
+- Displays `a + b = sum` when two hands are shown, or `Show 2 hands` otherwise
 
 ## Tech Stack
 
-- **Python 3**
-- **OpenCV** (`opencv-python`) — webcam capture and on-screen rendering
-- **MediaPipe** (`mediapipe`) — 21-point hand landmark detection
-- **HTML5 Canvas & MediaPipe JS** — for the GitHub Pages live web demo
+- **Python**
+- **OpenCV** (`opencv-python`)
+- **MediaPipe** (`mediapipe`)
 
-## Project Structure
+## Project Files
 
-```text
-python-camera-project/
-├── camera.py              # Main Python webcam finger-counting & addition app
-├── hand_landmarker.task   # MediaPipe HandLandmarker model file
-├── requirements.txt       # Python dependencies
-├── index.html             # Live browser demo (GitHub Pages)
-├── .gitignore
-└── README.md
-```
+- `camera.py` — Main Python script
+- `hand_landmarker.task` — MediaPipe hand landmark model
+- `requirements.txt` — Required Python packages
 
-## Getting Started (Run Locally)
+## How to Run
 
 1. **Clone the repository**
    ```bash
@@ -50,19 +38,10 @@ python-camera-project/
    pip install -r requirements.txt
    ```
 
-3. **Run the script**
+3. **Run the project**
    ```bash
    python camera.py
    ```
 
 4. **Quit**
-   Press `q` in the camera window to exit.
-
-## How It Works
-
-1. Each webcam frame is flipped horizontally and converted from BGR to RGB for MediaPipe.
-2. `HandLandmarker` detects up to 2 hands and returns 21 normalized 3D landmarks per hand.
-3. `count_fingers(hand)` checks:
-   - **Index, middle, ring, pinky:** fingertip landmark (`[8, 12, 16, 20]`) is higher (`y` is smaller) than the middle joint (`tip - 2`).
-   - **Thumb:** distance from thumb tip (`4`) to pinky base (`17`) is greater than distance from thumb IP joint (`3`) to pinky base (`17`).
-4. Detected hands are sorted left-to-right, boxed, labeled, and summed when two hands are in view.
+   Press `q` on your keyboard to close the camera window.
