@@ -2,9 +2,11 @@
 
 My first Python project! A real-time webcam app built with **OpenCV** and **MediaPipe** that detects two hands, counts the raised fingers on each hand, and adds them together on screen.
 
-## Demo
+## Live Demo
 
-- **Demo Video / Screenshot:** *(Add your demo video or screenshot link here)*
+👉 **[Try the Live Webcam Demo](https://sahara801.github.io/python-camera-project/)**
+
+*(Allow camera access in your browser to test it.)*
 
 ## Features
 
@@ -15,17 +17,17 @@ My first Python project! A real-time webcam app built with **OpenCV** and **Medi
 
 ## Tech Stack
 
-- **Python**
-- **OpenCV** (`opencv-python`)
-- **MediaPipe** (`mediapipe`)
+- **Python** (`OpenCV`, `MediaPipe`)
+- **HTML / JS** (`index.html` for the GitHub Pages live preview)
 
 ## Project Files
 
 - `camera.py` — Main Python script
 - `hand_landmarker.task` — MediaPipe hand landmark model
 - `requirements.txt` — Required Python packages
+- `index.html` — Simple browser demo for GitHub Pages
 
-## How to Run
+## How to Run Locally
 
 1. **Clone the repository**
    ```bash
